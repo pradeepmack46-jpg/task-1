@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T1 - Intern Companion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px Arial;background:#f3f5f9;color:#172033}.app{max-width:900px;margin:25px auto;background:white;border-radius:18px;overflow:hidden;box-shadow:0 8px 30px #17203318}.top{background:#182746;color:white;padding:22px}.top h1{margin:0 0 6px}.nav{display:flex;gap:8px;padding:12px;background:#eaf0fa;flex-wrap:wrap}.nav button{border:0;padding:10px 16px;border-radius:9px;background:white;cursor:pointer}.nav button.active{background:#3157a4;color:white}.page{padding:25px;min-height:300px}.tile{display:inline-block;background:#f1f5ff;padding:18px;border-radius:12px;margin:8px;min-width:150px}.tile b{display:block;font-size:25px;color:#3157a4}.hidden{display:none}
+</style></head><body><main class="app"><header class="top"><h1>Megthiran Intern Companion</h1><div>Task T1 · Reusable multi-screen app architecture</div></header>
+<nav class="nav"><button class="active" data-page="home">Dashboard</button><button data-page="tasks">My Tasks</button><button data-page="updates">Updates</button><button data-page="profile">Profile</button></nav>
+<section id="home" class="page"><h2>Welcome, Intern!</h2><p>Your internship workspace in one place.</p><div class="tile"><b>04</b>Active tasks</div><div class="tile"><b>02</b>Due soon</div><div class="tile"><b>08</b>Updates</div></section>
+<section id="tasks" class="page hidden"><h2>My Tasks</h2><ul><li>Complete project requirement document</li><li>Build login screen</li><li>Submit weekly progress report</li></ul></section>
+<section id="updates" class="page hidden"><h2>Announcements</h2><p>Mentor meeting: Friday, 10:00 AM.</p><p>Submit your weekly report before the deadline.</p></section>
+<section id="profile" class="page hidden"><h2>Profile</h2><p>Name: Demo Intern</p><p>Role: Intern</p><p>Department: Software Development</p></section>
+</main><script>
+const buttons=document.querySelectorAll(".nav button"),pages=document.querySelectorAll(".page");
+buttons.forEach(btn=>btn.addEventListener("click",()=>{buttons.forEach(b=>b.classList.remove("active"));btn.classList.add("active");pages.forEach(p=>p.classList.toggle("hidden",p.id!==btn.dataset.page));}));
+</script></body></html>
